@@ -1,0 +1,99 @@
+
+name: Nexvion Multi-Architecture Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '.github/workflows/multiarch.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: aarch64
+            target: aarch64-linux-android
+          - arch: arm
+            target: armv7a-linux-androideabi
+          - arch: x86_64
+            target: x86_64-linux-android
+          - arch: i686
+            target: i686-linux-android
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Android NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev
+          sdkmanager "ndk;27.2.12479018"
+
+      - name: Compile for Android
+        env:
+          ARCH: ${{ matrix.arch }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -e
+
+          NDK="$ANDROID_HOME/ndk/27.2.12479018"
+          TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+
+          "$TOOLCHAIN/clang++" \
+            --target="${TARGET}24" \
+            -std=c++17 \
+            -O2 \
+            -D_FILE_OFFSET_BITS=64 \
+            src/main.cpp \
+            -o nex
+
+          chmod 755 nex
+          file nex
+
+      - name: Build Debian package
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -e
+
+          ROOT="package"
+          mkdir -p "$ROOT/DEBIAN"
+          mkdir -p "$ROOT/data/data/com.termux/files/usr/bin"
+
+          cat > "$ROOT/DEBIAN/control" <<EOF
+          Package: nexvion
+          Version: 1.0.0
+          Architecture: ${ARCH}
+          Maintainer: Nexvion
+          Description: Nexvion Package Manager
+           A native C++ package manager for Termux.
+          EOF
+
+          install -m 755 nex \
+            "$ROOT/data/data/com.termux/files/usr/bin/nex"
+
+          dpkg-deb --build --root-owner-group \
+            "$ROOT" "nexvion_1.0.0_${ARCH}.deb"
+
+          dpkg-deb --info "nexvion_1.0.0_${ARCH}.deb"
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexvion-${{ matrix.arch }}
+          path: nexvion_1.0.0_${{ matrix.arch }}.deb
+          if-no-files-found: error
