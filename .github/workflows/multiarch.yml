@@ -1,21 +1,34 @@
 
 name: Nexvion Multi-Architecture Build
 
+run-name: Nexvion v1.1.1 • Multi-Arch Build
+
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
-      - 'src/**'
-      - '.github/workflows/multiarch.yml'
+      - "src/**"
+      - ".github/workflows/multiarch.yml"
 
 permissions:
   contents: read
+
+concurrency:
+  group: nexvion-multiarch-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERSION: "1.1.1"
+  NDK_VERSION: "27.2.12479018"
+  ANDROID_API: "24"
 
 jobs:
   build:
     name: Build ${{ matrix.arch }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     strategy:
       fail-fast: false
@@ -34,38 +47,49 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Install Android NDK
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: ''
+          packages: ndk;27.2.12479018
 
       - name: Install build tools
         run: |
+          set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y dpkg-dev
-          sdkmanager "ndk;27.2.12479018"
+          sudo apt-get install -y \
+            binutils \
+            file \
+            dpkg-dev
 
-      - name: Compile for Android
+      - name: Compile Nexvion
         env:
-          ARCH: ${{ matrix.arch }}
           TARGET: ${{ matrix.target }}
         run: |
-          set -e
+          set -euo pipefail
 
-          NDK="$ANDROID_HOME/ndk/27.2.12479018"
+          NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
           TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          COMPILER="$TOOLCHAIN/clang++"
 
-          "$TOOLCHAIN/clang++" \
-            --target="${TARGET}24" \
+          test -x "$COMPILER"
+
+          "$COMPILER" \
+            --target="${TARGET}${ANDROID_API}" \
             -std=c++17 \
             -O2 \
+            -fPIE \
+            -pie \
             -static-libstdc++ \
             -D_FILE_OFFSET_BITS=64 \
+            -Wl,--build-id=sha1 \
             src/main.cpp \
             -o nex
 
           chmod 755 nex
+
+          echo "=== EXECUTABLE INFORMATION ==="
           file nex
+          readelf -h nex
 
           echo "=== DYNAMIC DEPENDENCIES ==="
           readelf -d nex | grep NEEDED || true
@@ -74,32 +98,63 @@ jobs:
         env:
           ARCH: ${{ matrix.arch }}
         run: |
-          set -e
+          set -euo pipefail
 
           ROOT="package"
+          DEB="nexvion_${VERSION}_${ARCH}.deb"
+
           mkdir -p "$ROOT/DEBIAN"
           mkdir -p "$ROOT/data/data/com.termux/files/usr/bin"
 
           cat > "$ROOT/DEBIAN/control" <<EOF
           Package: nexvion
-          Version: 1.1.1
+          Version: ${VERSION}
           Architecture: ${ARCH}
-          Maintainer: Nexvion
+          Maintainer: Nexvion Team
           Description: Nexvion Package Manager
            A native C++ package manager for Termux.
           EOF
 
-          install -m 755 nex \
+          install -D -m 755 nex \
             "$ROOT/data/data/com.termux/files/usr/bin/nex"
 
-          dpkg-deb --build --root-owner-group \
-            "$ROOT" "nexvion_1.1.0_${ARCH}.deb"
+          # Termux architecture names include x86_64.
+          # Skip host Debian's architecture-name validation.
+          dpkg-deb \
+            --build \
+            --root-owner-group \
+            --no-check \
+            "$ROOT" "$DEB"
 
-          dpkg-deb --info "nexvion_1.1.0_${ARCH}.deb"
+          test -s "$DEB"
 
-      - name: Upload package
+          echo "=== PACKAGE INFORMATION ==="
+          dpkg-deb --info "$DEB"
+
+          echo "=== PACKAGE CONTENTS ==="
+          dpkg-deb --contents "$DEB"
+
+          echo "=== PACKAGE VALIDATION ==="
+          test "$(dpkg-deb --field "$DEB" Package)" = "nexvion"
+          test "$(dpkg-deb --field "$DEB" Version)" = "$VERSION"
+          test "$(dpkg-deb --field "$DEB" Architecture)" = "$ARCH"
+
+          echo "PACKAGE SUCCESS: $DEB"
+
+      - name: Upload architecture artifact
         uses: actions/upload-artifact@v4
         with:
-          name: nexvion-${{ matrix.arch }}
-          path: nexvion_1.1.0_${{ matrix.arch }}.deb
+          name: nexvion-${{ matrix.arch }}-v1.1.1
+          path: nexvion_1.1.1_${{ matrix.arch }}.deb
           if-no-files-found: error
+          retention-days: 30
+
+      - name: Build summary
+        if: success()
+        run: |
+          {
+            echo "### Nexvion v${VERSION}"
+            echo "- Architecture: ${{ matrix.arch }}"
+            echo "- Build: SUCCESS"
+            echo "- Package: nexvion_${VERSION}_${{ matrix.arch }}.deb"
+          } >> "$GITHUB_STEP_SUMMARY"
