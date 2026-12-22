@@ -59,12 +59,16 @@ jobs:
             --target="${TARGET}24" \
             -std=c++17 \
             -O2 \
+            -static-libstdc++ \
             -D_FILE_OFFSET_BITS=64 \
             src/main.cpp \
             -o nex
 
           chmod 755 nex
           file nex
+
+          echo "=== DYNAMIC DEPENDENCIES ==="
+          readelf -d nex | grep NEEDED || true
 
       - name: Build Debian package
         env:
