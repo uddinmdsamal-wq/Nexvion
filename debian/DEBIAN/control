@@ -1,0 +1,6 @@
+Package: nexvion
+Version: 1.0.0
+Architecture: aarch64
+Maintainer: Nexvion
+Description: Nexvion Package Manager
+ A native C++ package manager for Termux.
