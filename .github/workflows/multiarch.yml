@@ -82,7 +82,7 @@ jobs:
 
           cat > "$ROOT/DEBIAN/control" <<EOF
           Package: nexvion
-          Version: 1.1.0
+          Version: 1.1.1
           Architecture: ${ARCH}
           Maintainer: Nexvion
           Description: Nexvion Package Manager
