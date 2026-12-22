@@ -357,13 +357,13 @@ int main(int argc, char* argv[]) {
     if (argc == 1) {
         std::cout
             << "Nexvion Package Manager is ready!\n";
-        std::cout << "Version: 1.0.0\n";
+        std::cout << "Version: 1.1.0\n";
         return 0;
     }
 
     if (argc == 2 &&
         std::string(argv[1]) == "--version") {
-        std::cout << "v1.0.0\n";
+        std::cout << "v1.1.0\n";
         return 0;
     }
 

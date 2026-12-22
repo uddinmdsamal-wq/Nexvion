@@ -78,7 +78,7 @@ jobs:
 
           cat > "$ROOT/DEBIAN/control" <<EOF
           Package: nexvion
-          Version: 1.0.0
+          Version: 1.1.0
           Architecture: ${ARCH}
           Maintainer: Nexvion
           Description: Nexvion Package Manager
@@ -89,13 +89,13 @@ jobs:
             "$ROOT/data/data/com.termux/files/usr/bin/nex"
 
           dpkg-deb --build --root-owner-group \
-            "$ROOT" "nexvion_1.0.0_${ARCH}.deb"
+            "$ROOT" "nexvion_1.1.0_${ARCH}.deb"
 
-          dpkg-deb --info "nexvion_1.0.0_${ARCH}.deb"
+          dpkg-deb --info "nexvion_1.1.0_${ARCH}.deb"
 
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
           name: nexvion-${{ matrix.arch }}
-          path: nexvion_1.0.0_${{ matrix.arch }}.deb
+          path: nexvion_1.1.0_${{ matrix.arch }}.deb
           if-no-files-found: error
