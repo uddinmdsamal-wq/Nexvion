@@ -1,222 +1,205 @@
+
 name: Nexvion Multi-Architecture Build
 
 run-name: Nexvion v${{ inputs.version || '1.6.2' }} • Multi-Arch Build
 
 on:
-workflow_dispatch:
-inputs:
-version:
-description: "Nexvion release version"
-required: true
-default: "1.6.2"
-type: string
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Nexvion release version"
+        required: true
+        default: "1.6.2"
+        type: string
 
-push:
-branches:
-- main
-paths:
-- "src/**"
-- "CMakeLists.txt"
-- ".github/workflows/multiarch.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "CMakeLists.txt"
+      - ".github/workflows/multiarch.yml"
 
 permissions:
-contents: read
+  contents: read
 
 concurrency:
-group: nexvion-multiarch-${{ github.ref }}
-cancel-in-progress: true
+  group: nexvion-multiarch-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
-VERSION: ${{ inputs.version || '1.6.2' }}
-NDK_VERSION: "28.2.13676358"
-ANDROID_API: "24"
+  VERSION: ${{ inputs.version || '1.6.2' }}
+  NDK_VERSION: "28.2.13676358"
+  ANDROID_API: "24"
 
 jobs:
-build:
-name: Build ${{ matrix.arch }}
-runs-on: ubuntu-latest
-timeout-minutes: 40
+  build:
+    name: Build ${{ matrix.arch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
 
-strategy:
-  fail-fast: false
-  matrix:
-    include:
-      - arch: aarch64
-        abi: arm64-v8a
-        triple: aarch64-linux-android
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: aarch64
+            abi: arm64-v8a
 
-      - arch: arm
-        abi: armeabi-v7a
-        triple: armv7a-linux-androideabi
+          - arch: arm
+            abi: armeabi-v7a
 
-      - arch: x86_64
-        abi: x86_64
-        triple: x86_64-linux-android
+          - arch: x86_64
+            abi: x86_64
 
-      - arch: i686
-        abi: x86
-        triple: i686-linux-android
+          - arch: i686
+            abi: x86
 
-steps:
-  - name: Validate version
-    shell: bash
-    run: |
-      set -euo pipefail
+    steps:
+      - name: Validate version
+        shell: bash
+        run: |
+          set -euo pipefail
 
-      if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-        echo "ERROR: Invalid version: $VERSION"
-        exit 1
-      fi
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "ERROR: Invalid version: $VERSION"
+            exit 1
+          fi
 
-      echo "Building Nexvion v$VERSION"
-      echo "Architecture: ${{ matrix.arch }}"
+          echo "Building Nexvion v$VERSION"
+          echo "Architecture: ${{ matrix.arch }}"
 
-  - name: Checkout source
-    uses: actions/checkout@v4
+      - name: Checkout source
+        uses: actions/checkout@v4
 
-  - name: Setup Android SDK and NDK
-    uses: android-actions/setup-android@v4
-    with:
-      packages: ndk;28.2.13676358
+      - name: Setup Android SDK and NDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "ndk;28.2.13676358"
 
-  - name: Install build tools
-    run: |
-      set -euo pipefail
+      - name: Install build tools
+        shell: bash
+        run: |
+          set -euo pipefail
 
-      sudo apt-get update
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake \
+            ninja-build \
+            binutils \
+            file \
+            dpkg-dev
 
-      sudo apt-get install -y \
-        cmake \
-        ninja-build \
-        binutils \
-        file \
-        dpkg-dev
+      - name: Validate project
+        shell: bash
+        run: |
+          set -euo pipefail
 
-  - name: Validate project
-    run: |
-      set -euo pipefail
+          test -f CMakeLists.txt
+          test -f src/main.cpp
 
-      test -f CMakeLists.txt
-      test -f src/main.cpp
+          echo "=== SOURCE FILES ==="
+          find src -type f \( \
+            -name '*.cpp' -o \
+            -name '*.hpp' -o \
+            -name '*.h' \
+          \) -print
 
-      echo "=== CMAKE CONFIGURATION ==="
-      cat CMakeLists.txt
+      - name: Configure CMake
+        shell: bash
+        run: |
+          set -euo pipefail
 
-      echo "=== SOURCE FILES ==="
-      find src -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' \) -print
+          NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
+          TOOLCHAIN="$NDK/build/cmake/android.toolchain.cmake"
 
-  - name: Configure CMake with Android NDK
-    run: |
-      set -euo pipefail
+          test -f "$TOOLCHAIN"
 
-      NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
+          cmake \
+            -S . \
+            -B "build-${{ matrix.arch }}" \
+            -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN" \
+            -DANDROID_ABI="${{ matrix.abi }}" \
+            -DANDROID_PLATFORM="android-${ANDROID_API}" \
+            -DANDROID_STL=c++_static \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_STANDARD=17 \
+            -DCMAKE_EXE_LINKER_FLAGS="-pie"
 
-      TOOLCHAIN="$NDK/build/cmake/android.toolchain.cmake"
+      - name: Compile Nexvion
+        shell: bash
+        run: |
+          set -euo pipefail
 
-      test -f "$TOOLCHAIN"
+          cmake --build "build-${{ matrix.arch }}" --parallel 2
 
-      cmake \
-        -S . \
-        -B "build-${{ matrix.arch }}" \
-        -G Ninja \
-        -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN" \
-        -DANDROID_ABI="${{ matrix.abi }}" \
-        -DANDROID_PLATFORM="android-${ANDROID_API}" \
-        -DANDROID_STL=c++_static \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_CXX_STANDARD=17 \
-        -DCMAKE_EXE_LINKER_FLAGS="-pie"
+          EXECUTABLE="build-${{ matrix.arch }}/nex"
 
-  - name: Compile complete Nexvion project
-    run: |
-      set -euo pipefail
+          test -s "$EXECUTABLE"
+          chmod 755 "$EXECUTABLE"
 
-      cmake \
-        --build "build-${{ matrix.arch }}" \
-        --parallel 2
+          file "$EXECUTABLE"
+          readelf -h "$EXECUTABLE"
+          readelf -d "$EXECUTABLE" | grep NEEDED || true
 
-      EXECUTABLE="build-${{ matrix.arch }}/nex"
+      - name: Build Debian package
+        shell: bash
+        run: |
+          set -euo pipefail
 
-      test -s "$EXECUTABLE"
+          ROOT="package-${{ matrix.arch }}"
+          EXECUTABLE="build-${{ matrix.arch }}/nex"
+          DEB="nexvion_${VERSION}_${{ matrix.arch }}.deb"
 
-      chmod 755 "$EXECUTABLE"
+          mkdir -p "$ROOT/DEBIAN"
+          mkdir -p "$ROOT/data/data/com.termux/files/usr/bin"
 
-      echo "=== EXECUTABLE INFORMATION ==="
-      file "$EXECUTABLE"
+          cat > "$ROOT/DEBIAN/control" <<EOF
+          Package: nexvion
+          Version: ${VERSION}
+          Architecture: ${{ matrix.arch }}
+          Maintainer: Nexvion Team
+          Description: Nexvion Package Manager
+           A modular native C++ package manager for Termux.
+          EOF
 
-      readelf -h "$EXECUTABLE"
+          install -D -m 755 \
+            "$EXECUTABLE" \
+            "$ROOT/data/data/com.termux/files/usr/bin/nex"
 
-      echo "=== DYNAMIC DEPENDENCIES ==="
-      readelf -d "$EXECUTABLE" | grep NEEDED || true
+          dpkg-deb \
+            --build \
+            --root-owner-group \
+            "$ROOT" \
+            "$DEB"
 
-  - name: Build Debian package
-    run: |
-      set -euo pipefail
+          test -s "$DEB"
 
-      ROOT="package-${{ matrix.arch }}"
+          dpkg-deb --info "$DEB"
+          dpkg-deb --contents "$DEB"
 
-      EXECUTABLE="build-${{ matrix.arch }}/nex"
+          test "$(dpkg-deb --field "$DEB" Package)" = "nexvion"
+          test "$(dpkg-deb --field "$DEB" Version)" = "$VERSION"
+          test "$(dpkg-deb --field "$DEB" Architecture)" = "${{ matrix.arch }}"
 
-      DEB="nexvion_${VERSION}_${{ matrix.arch }}.deb"
+          echo "PACKAGE SUCCESS: $DEB"
 
-      mkdir -p "$ROOT/DEBIAN"
+      - name: Upload architecture artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexvion-${{ matrix.arch }}-v${{ env.VERSION }}
+          path: nexvion_${{ env.VERSION }}_${{ matrix.arch }}.deb
+          if-no-files-found: error
+          retention-days: 30
 
-      mkdir -p "$ROOT/data/data/com.termux/files/usr/bin"
-
-      cat > "$ROOT/DEBIAN/control" <<EOF
-      Package: nexvion
-      Version: ${VERSION}
-      Architecture: ${{ matrix.arch }}
-      Maintainer: Nexvion Team
-      Description: Nexvion Package Manager
-       A modular native C++ package manager for Termux.
-      EOF
-
-      install -D -m 755 \
-        "$EXECUTABLE" \
-        "$ROOT/data/data/com.termux/files/usr/bin/nex"
-
-      dpkg-deb \
-        --build \
-        --root-owner-group \
-        "$ROOT" \
-        "$DEB"
-
-      test -s "$DEB"
-
-      echo "=== PACKAGE INFORMATION ==="
-
-      dpkg-deb --info "$DEB"
-
-      echo "=== PACKAGE CONTENTS ==="
-
-      dpkg-deb --contents "$DEB"
-
-      echo "=== PACKAGE VALIDATION ==="
-
-      test "$(dpkg-deb --field "$DEB" Package)" = "nexvion"
-
-      test "$(dpkg-deb --field "$DEB" Version)" = "$VERSION"
-
-      test "$(dpkg-deb --field "$DEB" Architecture)" = "${{ matrix.arch }}"
-
-      echo "PACKAGE SUCCESS: $DEB"
-
-  - name: Upload architecture artifact
-    uses: actions/upload-artifact@v4
-    with:
-      name: nexvion-${{ matrix.arch }}-v${{ env.VERSION }}
-      path: nexvion_${{ env.VERSION }}_${{ matrix.arch }}.deb
-      if-no-files-found: error
-      retention-days: 30
-
-  - name: Build summary
-    if: success()
-    run: |
-      {
-        echo "### Nexvion v${VERSION}"
-        echo "- Architecture: ${{ matrix.arch }}"
-        echo "- ABI: ${{ matrix.abi }}"
-        echo "- Build: SUCCESS"
-        echo "- Package: nexvion_${VERSION}_${{ matrix.arch }}.deb"
-      } >> "$GITHUB_STEP_SUMMARY"
+      - name: Build summary
+        if: success()
+        shell: bash
+        run: |
+          {
+            echo "### Nexvion v${VERSION}"
+            echo "- Architecture: ${{ matrix.arch }}"
+            echo "- ABI: ${{ matrix.abi }}"
+            echo "- Build: SUCCESS"
+            echo "- Package: nexvion_${VERSION}_${{ matrix.arch }}.deb"
+          } >> "$GITHUB_STEP_SUMMARY"
