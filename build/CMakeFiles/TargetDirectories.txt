@@ -1,0 +1,3 @@
+/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles/nex.dir
+/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles/edit_cache.dir
+/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles/rebuild_cache.dir
