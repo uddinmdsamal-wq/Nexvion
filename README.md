@@ -4,7 +4,41 @@ Founder: MD Saiyedul Mursalin
 Release documented: v1.6.2
 Public project documentation.
 -->
+# 🚀 NEXVION APT
 
+### Official APT Package Repository for Nexvion
+
+<p align="center">
+
+**BUILD. MANAGE. INNOVATE.**
+
+**The Official Package Distribution Channel of the Nexvion Ecosystem.**
+
+</p>
+
+---
+
+## 🌐 Official Repository Identity
+
+**Nexvion APT (`nexvion-apt`)** is the official public APT package repository of **Nexvion**.
+
+It serves as the official package distribution channel for the Nexvion ecosystem, providing public repository metadata and Debian package archives through GitHub Pages over HTTPS.
+
+## 🔗 Official Links
+
+| Resource | Official URL |
+|:---|:---|
+| **Official GitHub Repository** | [nexvion-apt](https://github.com/uddinmdsamal-wq/nexvion-apt) |
+| **Official APT Website** | [Nexvion APT](https://uddinmdsamal-wq.github.io/nexvion-apt/) |
+| **Official Installation Script** | [install.sh](https://uddinmdsamal-wq.github.io/nexvion-apt/install.sh) |
+| **Repository Source Code** | [Browse Source](https://github.com/uddinmdsamal-wq/nexvion-apt/tree/main) |
+| **Raw Repository README** | [README.md](https://raw.githubusercontent.com/uddinmdsamal-wq/nexvion-apt/main/README.md) |
+
+---
+
+**NEXVION APT — The Official APT Package Repository for Nexvion.**
+
+---
 <!-- Documentation section 01: NEXVION — Independent Software & Package Management Ecosystem -->
 
 # 🚀 NEXVION
@@ -14,8 +48,6 @@ Public project documentation.
 ## **Know More About the Founder**
 
 Founded and Created by: **MD Saiyedul Mursalin**
-Creator's Father's name: **MD Samal Uddin**
-Creator's Mother's name: **Muktoza Khatun**
 Project: Nexvion
 Latest development release documented here: **v1.6.2**
 First public APT release: **v1.0.0 — 21 December 2026**

@@ -1,8 +1,13 @@
 nex: \
  /data/data/com.termux/files/usr/lib/crtbegin_dynamic.o \
+ CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o \
  CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o \
+ CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o \
+ CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o \
  CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o \
+ CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o \
  CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o \
+ CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o \
  CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o \
  CMakeFiles/nex.dir/src/__version__/version.cpp.o \
  CMakeFiles/nex.dir/src/main.cpp.o \
@@ -16,11 +21,21 @@ nex: \
 
 /data/data/com.termux/files/usr/lib/crtbegin_dynamic.o:
 
+CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o:
+
 CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o:
+
+CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o:
+
+CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o:
 
 CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o:
 
+CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o:
+
 CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o:
+
+CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o:
 
 CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o:
 

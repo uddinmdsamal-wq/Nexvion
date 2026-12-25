@@ -138,6 +138,30 @@ test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/all
 .PHONY : test_prep/all
 
+src/__install__/nex_pkgs_installer.o: src/__install__/nex_pkgs_installer.cpp.o
+.PHONY : src/__install__/nex_pkgs_installer.o
+
+# target to build an object file
+src/__install__/nex_pkgs_installer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o
+.PHONY : src/__install__/nex_pkgs_installer.cpp.o
+
+src/__install__/nex_pkgs_installer.i: src/__install__/nex_pkgs_installer.cpp.i
+.PHONY : src/__install__/nex_pkgs_installer.i
+
+# target to preprocess a source file
+src/__install__/nex_pkgs_installer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.i
+.PHONY : src/__install__/nex_pkgs_installer.cpp.i
+
+src/__install__/nex_pkgs_installer.s: src/__install__/nex_pkgs_installer.cpp.s
+.PHONY : src/__install__/nex_pkgs_installer.s
+
+# target to generate assembly for a file
+src/__install__/nex_pkgs_installer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.s
+.PHONY : src/__install__/nex_pkgs_installer.cpp.s
+
 src/__install__/py_pkg_installer.o: src/__install__/py_pkg_installer.cpp.o
 .PHONY : src/__install__/py_pkg_installer.o
 
@@ -161,6 +185,54 @@ src/__install__/py_pkg_installer.s: src/__install__/py_pkg_installer.cpp.s
 src/__install__/py_pkg_installer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.s
 .PHONY : src/__install__/py_pkg_installer.cpp.s
+
+src/__run__/pkgs_runner.o: src/__run__/pkgs_runner.cpp.o
+.PHONY : src/__run__/pkgs_runner.o
+
+# target to build an object file
+src/__run__/pkgs_runner.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o
+.PHONY : src/__run__/pkgs_runner.cpp.o
+
+src/__run__/pkgs_runner.i: src/__run__/pkgs_runner.cpp.i
+.PHONY : src/__run__/pkgs_runner.i
+
+# target to preprocess a source file
+src/__run__/pkgs_runner.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.i
+.PHONY : src/__run__/pkgs_runner.cpp.i
+
+src/__run__/pkgs_runner.s: src/__run__/pkgs_runner.cpp.s
+.PHONY : src/__run__/pkgs_runner.s
+
+# target to generate assembly for a file
+src/__run__/pkgs_runner.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.s
+.PHONY : src/__run__/pkgs_runner.cpp.s
+
+src/__search__/nex_pkgs_search.o: src/__search__/nex_pkgs_search.cpp.o
+.PHONY : src/__search__/nex_pkgs_search.o
+
+# target to build an object file
+src/__search__/nex_pkgs_search.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o
+.PHONY : src/__search__/nex_pkgs_search.cpp.o
+
+src/__search__/nex_pkgs_search.i: src/__search__/nex_pkgs_search.cpp.i
+.PHONY : src/__search__/nex_pkgs_search.i
+
+# target to preprocess a source file
+src/__search__/nex_pkgs_search.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.i
+.PHONY : src/__search__/nex_pkgs_search.cpp.i
+
+src/__search__/nex_pkgs_search.s: src/__search__/nex_pkgs_search.cpp.s
+.PHONY : src/__search__/nex_pkgs_search.s
+
+# target to generate assembly for a file
+src/__search__/nex_pkgs_search.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.s
+.PHONY : src/__search__/nex_pkgs_search.cpp.s
 
 src/__search__/py_pkg_search.o: src/__search__/py_pkg_search.cpp.o
 .PHONY : src/__search__/py_pkg_search.o
@@ -186,6 +258,30 @@ src/__search__/py_pkg_search.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.s
 .PHONY : src/__search__/py_pkg_search.cpp.s
 
+src/__uninstall__/nex_pkgs_uninstaller.o: src/__uninstall__/nex_pkgs_uninstaller.cpp.o
+.PHONY : src/__uninstall__/nex_pkgs_uninstaller.o
+
+# target to build an object file
+src/__uninstall__/nex_pkgs_uninstaller.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o
+.PHONY : src/__uninstall__/nex_pkgs_uninstaller.cpp.o
+
+src/__uninstall__/nex_pkgs_uninstaller.i: src/__uninstall__/nex_pkgs_uninstaller.cpp.i
+.PHONY : src/__uninstall__/nex_pkgs_uninstaller.i
+
+# target to preprocess a source file
+src/__uninstall__/nex_pkgs_uninstaller.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.i
+.PHONY : src/__uninstall__/nex_pkgs_uninstaller.cpp.i
+
+src/__uninstall__/nex_pkgs_uninstaller.s: src/__uninstall__/nex_pkgs_uninstaller.cpp.s
+.PHONY : src/__uninstall__/nex_pkgs_uninstaller.s
+
+# target to generate assembly for a file
+src/__uninstall__/nex_pkgs_uninstaller.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.s
+.PHONY : src/__uninstall__/nex_pkgs_uninstaller.cpp.s
+
 src/__uninstall__/py_pkg_uninstaller.o: src/__uninstall__/py_pkg_uninstaller.cpp.o
 .PHONY : src/__uninstall__/py_pkg_uninstaller.o
 
@@ -209,6 +305,30 @@ src/__uninstall__/py_pkg_uninstaller.s: src/__uninstall__/py_pkg_uninstaller.cpp
 src/__uninstall__/py_pkg_uninstaller.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.s
 .PHONY : src/__uninstall__/py_pkg_uninstaller.cpp.s
+
+src/__version__/nex_pkgs_version.o: src/__version__/nex_pkgs_version.cpp.o
+.PHONY : src/__version__/nex_pkgs_version.o
+
+# target to build an object file
+src/__version__/nex_pkgs_version.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o
+.PHONY : src/__version__/nex_pkgs_version.cpp.o
+
+src/__version__/nex_pkgs_version.i: src/__version__/nex_pkgs_version.cpp.i
+.PHONY : src/__version__/nex_pkgs_version.i
+
+# target to preprocess a source file
+src/__version__/nex_pkgs_version.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.i
+.PHONY : src/__version__/nex_pkgs_version.cpp.i
+
+src/__version__/nex_pkgs_version.s: src/__version__/nex_pkgs_version.cpp.s
+.PHONY : src/__version__/nex_pkgs_version.s
+
+# target to generate assembly for a file
+src/__version__/nex_pkgs_version.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nex.dir/build.make CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.s
+.PHONY : src/__version__/nex_pkgs_version.cpp.s
 
 src/__version__/py_pkg_version.o: src/__version__/py_pkg_version.cpp.o
 .PHONY : src/__version__/py_pkg_version.o
@@ -291,15 +411,30 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... nex"
+	@echo "... src/__install__/nex_pkgs_installer.o"
+	@echo "... src/__install__/nex_pkgs_installer.i"
+	@echo "... src/__install__/nex_pkgs_installer.s"
 	@echo "... src/__install__/py_pkg_installer.o"
 	@echo "... src/__install__/py_pkg_installer.i"
 	@echo "... src/__install__/py_pkg_installer.s"
+	@echo "... src/__run__/pkgs_runner.o"
+	@echo "... src/__run__/pkgs_runner.i"
+	@echo "... src/__run__/pkgs_runner.s"
+	@echo "... src/__search__/nex_pkgs_search.o"
+	@echo "... src/__search__/nex_pkgs_search.i"
+	@echo "... src/__search__/nex_pkgs_search.s"
 	@echo "... src/__search__/py_pkg_search.o"
 	@echo "... src/__search__/py_pkg_search.i"
 	@echo "... src/__search__/py_pkg_search.s"
+	@echo "... src/__uninstall__/nex_pkgs_uninstaller.o"
+	@echo "... src/__uninstall__/nex_pkgs_uninstaller.i"
+	@echo "... src/__uninstall__/nex_pkgs_uninstaller.s"
 	@echo "... src/__uninstall__/py_pkg_uninstaller.o"
 	@echo "... src/__uninstall__/py_pkg_uninstaller.i"
 	@echo "... src/__uninstall__/py_pkg_uninstaller.s"
+	@echo "... src/__version__/nex_pkgs_version.o"
+	@echo "... src/__version__/nex_pkgs_version.i"
+	@echo "... src/__version__/nex_pkgs_version.s"
 	@echo "... src/__version__/py_pkg_version.o"
 	@echo "... src/__version__/py_pkg_version.i"
 	@echo "... src/__version__/py_pkg_version.s"

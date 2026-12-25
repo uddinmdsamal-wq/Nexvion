@@ -72,10 +72,24 @@ include CMakeFiles/nex.dir/flags.make
 CMakeFiles/nex.dir/codegen:
 .PHONY : CMakeFiles/nex.dir/codegen
 
+CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o: CMakeFiles/nex.dir/flags.make
+CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/__install__/nex_pkgs_installer.cpp
+CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o -MF CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o.d -o CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/__install__/nex_pkgs_installer.cpp
+
+CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.i"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /data/data/com.termux/files/home/os/nexvion/src/__install__/nex_pkgs_installer.cpp > CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.i
+
+CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.s"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /data/data/com.termux/files/home/os/nexvion/src/__install__/nex_pkgs_installer.cpp -o CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.s
+
 CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o: CMakeFiles/nex.dir/flags.make
 CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/__install__/py_pkg_installer.cpp
 CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o"
 	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o -MF CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o.d -o CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/__install__/py_pkg_installer.cpp
 
 CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.i: cmake_force
@@ -86,10 +100,38 @@ CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.s"
 	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /data/data/com.termux/files/home/os/nexvion/src/__install__/py_pkg_installer.cpp -o CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.s
 
+CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o: CMakeFiles/nex.dir/flags.make
+CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/__run__/pkgs_runner.cpp
+CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o -MF CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o.d -o CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/__run__/pkgs_runner.cpp
+
+CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.i"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /data/data/com.termux/files/home/os/nexvion/src/__run__/pkgs_runner.cpp > CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.i
+
+CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.s"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /data/data/com.termux/files/home/os/nexvion/src/__run__/pkgs_runner.cpp -o CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.s
+
+CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o: CMakeFiles/nex.dir/flags.make
+CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/__search__/nex_pkgs_search.cpp
+CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o -MF CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o.d -o CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/__search__/nex_pkgs_search.cpp
+
+CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.i"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /data/data/com.termux/files/home/os/nexvion/src/__search__/nex_pkgs_search.cpp > CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.i
+
+CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.s"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /data/data/com.termux/files/home/os/nexvion/src/__search__/nex_pkgs_search.cpp -o CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.s
+
 CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o: CMakeFiles/nex.dir/flags.make
 CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/__search__/py_pkg_search.cpp
 CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o"
 	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o -MF CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o.d -o CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/__search__/py_pkg_search.cpp
 
 CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.i: cmake_force
@@ -100,10 +142,24 @@ CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.s"
 	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /data/data/com.termux/files/home/os/nexvion/src/__search__/py_pkg_search.cpp -o CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.s
 
+CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o: CMakeFiles/nex.dir/flags.make
+CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/__uninstall__/nex_pkgs_uninstaller.cpp
+CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o -MF CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o.d -o CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/__uninstall__/nex_pkgs_uninstaller.cpp
+
+CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.i"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /data/data/com.termux/files/home/os/nexvion/src/__uninstall__/nex_pkgs_uninstaller.cpp > CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.i
+
+CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.s"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /data/data/com.termux/files/home/os/nexvion/src/__uninstall__/nex_pkgs_uninstaller.cpp -o CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.s
+
 CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o: CMakeFiles/nex.dir/flags.make
 CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/__uninstall__/py_pkg_uninstaller.cpp
 CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o"
 	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o -MF CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o.d -o CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/__uninstall__/py_pkg_uninstaller.cpp
 
 CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.i: cmake_force
@@ -114,10 +170,24 @@ CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.s"
 	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /data/data/com.termux/files/home/os/nexvion/src/__uninstall__/py_pkg_uninstaller.cpp -o CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.s
 
+CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o: CMakeFiles/nex.dir/flags.make
+CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/__version__/nex_pkgs_version.cpp
+CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o -MF CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o.d -o CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/__version__/nex_pkgs_version.cpp
+
+CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.i"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /data/data/com.termux/files/home/os/nexvion/src/__version__/nex_pkgs_version.cpp > CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.i
+
+CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.s"
+	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /data/data/com.termux/files/home/os/nexvion/src/__version__/nex_pkgs_version.cpp -o CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.s
+
 CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o: CMakeFiles/nex.dir/flags.make
 CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/__version__/py_pkg_version.cpp
 CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o"
 	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o -MF CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o.d -o CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/__version__/py_pkg_version.cpp
 
 CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.i: cmake_force
@@ -131,7 +201,7 @@ CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.s: cmake_force
 CMakeFiles/nex.dir/src/__version__/version.cpp.o: CMakeFiles/nex.dir/flags.make
 CMakeFiles/nex.dir/src/__version__/version.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/__version__/version.cpp
 CMakeFiles/nex.dir/src/__version__/version.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/nex.dir/src/__version__/version.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/nex.dir/src/__version__/version.cpp.o"
 	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/__version__/version.cpp.o -MF CMakeFiles/nex.dir/src/__version__/version.cpp.o.d -o CMakeFiles/nex.dir/src/__version__/version.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/__version__/version.cpp
 
 CMakeFiles/nex.dir/src/__version__/version.cpp.i: cmake_force
@@ -145,7 +215,7 @@ CMakeFiles/nex.dir/src/__version__/version.cpp.s: cmake_force
 CMakeFiles/nex.dir/src/main.cpp.o: CMakeFiles/nex.dir/flags.make
 CMakeFiles/nex.dir/src/main.cpp.o: /data/data/com.termux/files/home/os/nexvion/src/main.cpp
 CMakeFiles/nex.dir/src/main.cpp.o: CMakeFiles/nex.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/nex.dir/src/main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/nex.dir/src/main.cpp.o"
 	/data/data/com.termux/files/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nex.dir/src/main.cpp.o -MF CMakeFiles/nex.dir/src/main.cpp.o.d -o CMakeFiles/nex.dir/src/main.cpp.o -c /data/data/com.termux/files/home/os/nexvion/src/main.cpp
 
 CMakeFiles/nex.dir/src/main.cpp.i: cmake_force
@@ -158,9 +228,14 @@ CMakeFiles/nex.dir/src/main.cpp.s: cmake_force
 
 # Object files for target nex
 nex_OBJECTS = \
+"CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o" \
 "CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o" \
+"CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o" \
+"CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o" \
 "CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o" \
+"CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o" \
 "CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o" \
+"CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o" \
 "CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o" \
 "CMakeFiles/nex.dir/src/__version__/version.cpp.o" \
 "CMakeFiles/nex.dir/src/main.cpp.o"
@@ -168,16 +243,21 @@ nex_OBJECTS = \
 # External object files for target nex
 nex_EXTERNAL_OBJECTS =
 
+nex: CMakeFiles/nex.dir/src/__install__/nex_pkgs_installer.cpp.o
 nex: CMakeFiles/nex.dir/src/__install__/py_pkg_installer.cpp.o
+nex: CMakeFiles/nex.dir/src/__run__/pkgs_runner.cpp.o
+nex: CMakeFiles/nex.dir/src/__search__/nex_pkgs_search.cpp.o
 nex: CMakeFiles/nex.dir/src/__search__/py_pkg_search.cpp.o
+nex: CMakeFiles/nex.dir/src/__uninstall__/nex_pkgs_uninstaller.cpp.o
 nex: CMakeFiles/nex.dir/src/__uninstall__/py_pkg_uninstaller.cpp.o
+nex: CMakeFiles/nex.dir/src/__version__/nex_pkgs_version.cpp.o
 nex: CMakeFiles/nex.dir/src/__version__/py_pkg_version.cpp.o
 nex: CMakeFiles/nex.dir/src/__version__/version.cpp.o
 nex: CMakeFiles/nex.dir/src/main.cpp.o
 nex: CMakeFiles/nex.dir/build.make
 nex: CMakeFiles/nex.dir/compiler_depend.ts
 nex: CMakeFiles/nex.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable nex"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/data/data/com.termux/files/home/os/nexvion/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX executable nex"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/nex.dir/link.txt --verbose=$(VERBOSE)
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold "Updating Nexvion package executable"
 	/data/data/com.termux/files/usr/bin/cmake -E make_directory /data/data/com.termux/files/home/os/nexvion/debian/data/data/com.termux/files/usr/bin

@@ -701,4 +701,9 @@ CMakeFiles/nex.dir/src/main.cpp.o: \
   /data/data/com.termux/files/home/os/nexvion/src/__version__/py_pkg_version.hpp \
   /data/data/com.termux/files/home/os/nexvion/src/__install__/py_pkg_installer.hpp \
   /data/data/com.termux/files/home/os/nexvion/src/__uninstall__/py_pkg_uninstaller.hpp \
-  /data/data/com.termux/files/home/os/nexvion/src/__search__/py_pkg_search.hpp
+  /data/data/com.termux/files/home/os/nexvion/src/__search__/py_pkg_search.hpp \
+  /data/data/com.termux/files/home/os/nexvion/src/__install__/nex_pkgs_installer.hpp \
+  /data/data/com.termux/files/home/os/nexvion/src/__uninstall__/nex_pkgs_uninstaller.hpp \
+  /data/data/com.termux/files/home/os/nexvion/src/__search__/nex_pkgs_search.hpp \
+  /data/data/com.termux/files/home/os/nexvion/src/__version__/nex_pkgs_version.hpp \
+  /data/data/com.termux/files/home/os/nexvion/src/__run__/pkgs_runner.hpp

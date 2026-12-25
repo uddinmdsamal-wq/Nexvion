@@ -4,9 +4,14 @@
 # NEX_SOURCES at CMakeLists.txt:11 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/data/data/com.termux/files/home/os/nexvion/src/*.cpp")
 set(OLD_GLOB
+  "/data/data/com.termux/files/home/os/nexvion/src/__install__/nex_pkgs_installer.cpp"
   "/data/data/com.termux/files/home/os/nexvion/src/__install__/py_pkg_installer.cpp"
+  "/data/data/com.termux/files/home/os/nexvion/src/__run__/pkgs_runner.cpp"
+  "/data/data/com.termux/files/home/os/nexvion/src/__search__/nex_pkgs_search.cpp"
   "/data/data/com.termux/files/home/os/nexvion/src/__search__/py_pkg_search.cpp"
+  "/data/data/com.termux/files/home/os/nexvion/src/__uninstall__/nex_pkgs_uninstaller.cpp"
   "/data/data/com.termux/files/home/os/nexvion/src/__uninstall__/py_pkg_uninstaller.cpp"
+  "/data/data/com.termux/files/home/os/nexvion/src/__version__/nex_pkgs_version.cpp"
   "/data/data/com.termux/files/home/os/nexvion/src/__version__/py_pkg_version.cpp"
   "/data/data/com.termux/files/home/os/nexvion/src/__version__/version.cpp"
   "/data/data/com.termux/files/home/os/nexvion/src/main.cpp"

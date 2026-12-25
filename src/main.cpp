@@ -6,6 +6,12 @@
 #include "__install__/py_pkg_installer.hpp"
 #include "__uninstall__/py_pkg_uninstaller.hpp"
 #include "__search__/py_pkg_search.hpp"
+#include "__install__/nex_pkgs_installer.hpp"
+#include "__uninstall__/nex_pkgs_uninstaller.hpp"
+#include "__search__/nex_pkgs_search.hpp"
+#include "__version__/nex_pkgs_version.hpp"
+#include "__run__/pkgs_runner.hpp"
+
 
 int main(int argc, char* argv[]) {
 
@@ -15,8 +21,10 @@ int main(int argc, char* argv[]) {
 
     // nex
     if (argc == 1) {
+        std::cout << "\033[1;34mlatest update on 25 DEC 2026 \033[0m\n";
+        std::cout << "\n";
         std::cout << "\033[1;32mNexvion New Package Manager is ready! \033[0m\n";
-        std::cout << "\033[1;33mVersion: 1.6.2 \033[0m\n";
+        std::cout << "\033[1;33mVersion: 1.8.2 \033[0m\n";
         return 0;
     }
 
@@ -55,7 +63,47 @@ int main(int argc, char* argv[]) {
         nex::searchPython(argv[3]);
         return 0;
     }
+    
+        // nex install package
+    if (argc == 3 &&
+        std::string(argv[1]) == "install") {
 
+        nex::installNative(argv[2]);
+        return 0;
+    }
+
+    // nex uninstall package
+    if (argc == 3 &&
+        std::string(argv[1]) == "uninstall") {
+
+        nex::uninstallNative(argv[2]);
+        return 0;
+    }
+
+    // nex search package
+    if (argc == 3 &&
+        std::string(argv[1]) == "search") {
+
+        nex::searchNative(argv[2]);
+        return 0;
+    }
+
+    // nex package-name --version
+    if (argc == 3 &&
+        std::string(argv[2]) == "--version") {
+
+       nex::showNativePackageVersion(argv[1]);
+       return 0;
+    }
+    
+        // nex run package
+    if (argc == 3 &&
+        std::string(argv[1]) == "run") {
+
+        nex::runNative(argv[2]);
+        return 0;
+    }
+    
     std::cout << "\033[1;31mInvalid command \033[0m\n";
     
     return 1;

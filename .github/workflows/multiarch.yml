@@ -1,7 +1,7 @@
 
 name: Nexvion Multi-Architecture Build
 
-run-name: Nexvion v${{ inputs.version || '1.6.2' }} • Multi-Arch Build
+run-name: Nexvion v${{ inputs.version || '1.8.2' }} • Multi-Arch Build
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
       version:
         description: "Nexvion release version"
         required: true
-        default: "1.6.2"
+        default: "1.8.2"
         type: string
 
   push:
@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VERSION: ${{ inputs.version || '1.6.2' }}
+  VERSION: ${{ inputs.version || '1.8.2' }}
   NDK_VERSION: "28.2.13676358"
   ANDROID_API: "24"
 
