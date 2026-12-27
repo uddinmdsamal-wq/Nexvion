@@ -163,6 +163,21 @@ jobs:
            A modular native C++ package manager for Termux.
           EOF
 
+          # Cleanup Nexvion's private data when the package is removed.
+          cat > "$ROOT/DEBIAN/postrm" <<'EOF'
+          #!/data/data/com.termux/files/usr/bin/sh
+
+          case "$1" in
+              remove|purge)
+                  rm -rf /data/data/com.termux/files/usr/nexvion
+                  ;;
+          esac
+
+          exit 0
+          EOF
+
+          chmod 755 "$ROOT/DEBIAN/postrm"
+
           install -D -m 755 \
             "$EXECUTABLE" \
             "$ROOT/data/data/com.termux/files/usr/bin/nex"
@@ -178,11 +193,17 @@ jobs:
           dpkg-deb --info "$DEB"
           dpkg-deb --contents "$DEB"
 
+          # Verify the maintainer script is included.
+          dpkg-deb --control "$DEB" control-check
+          test -s control-check/postrm
+          grep -q 'nexvion' control-check/postrm
+
           test "$(dpkg-deb --field "$DEB" Package)" = "nexvion"
           test "$(dpkg-deb --field "$DEB" Version)" = "$VERSION"
           test "$(dpkg-deb --field "$DEB" Architecture)" = "${{ matrix.arch }}"
 
           echo "PACKAGE SUCCESS: $DEB"
+          echo "POSTRM SUCCESS: included"
 
       - name: Upload architecture artifact
         uses: actions/upload-artifact@v4
@@ -202,4 +223,5 @@ jobs:
             echo "- ABI: ${{ matrix.abi }}"
             echo "- Build: SUCCESS"
             echo "- Package: nexvion_${VERSION}_${{ matrix.arch }}.deb"
+            echo "- postrm: INCLUDED"
           } >> "$GITHUB_STEP_SUMMARY"

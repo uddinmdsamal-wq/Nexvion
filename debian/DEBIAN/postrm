@@ -1,0 +1,9 @@
+#!/data/data/com.termux/files/usr/bin/sh
+
+case "$1" in
+    remove|purge)
+        rm -rf /data/data/com.termux/files/usr/nexvion
+        ;;
+esac
+
+exit 0
